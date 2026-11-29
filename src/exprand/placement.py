@@ -139,6 +139,24 @@ _TEXT: dict[str, dict[str, str]] = {
         "filesystem": "um sistema de arquivos de rede ({detail})",
         "cloud-storage": "serviço de armazenamento em nuvem",
     },
+    "es": {
+        NETWORK: (
+            "La carpeta del estudio está en {where}. El bloqueo de archivo que impide que dos "
+            "programas sorteen la misma sesión no es fiable en todos los sistemas de archivos de "
+            "red, así que dos computadoras podrían sortear la misma sesión. Deje el estudio en un "
+            "disco local o asegúrese de que solo una computadora sortee."
+        ),
+        SYNCED: (
+            "La carpeta del estudio está en una carpeta sincronizada por {service}. Un cliente de "
+            "sincronización puede crear copias en conflicto del registro cuando dos computadoras "
+            "escriben, o copiarlo a medio escribir. Sortee en una carpeta local y copie el "
+            "resultado, o pause la sincronización mientras sortea."
+        ),
+        "unc": "un recurso compartido de red (ruta UNC)",
+        "mapped-drive": "una unidad de red asignada ({detail})",
+        "filesystem": "un sistema de archivos de red ({detail})",
+        "cloud-storage": "un servicio de almacenamiento en la nube",
+    },
 }
 
 

@@ -317,13 +317,13 @@ ALL = [
 
 def test_every_finding_has_a_message_in_both_languages_with_no_placeholder_left():
     for finding in ALL:
-        for language in ("en", "pt"):
+        for language in ("en", "pt", "es"):
             text = finding.message(language)
             assert text and "{" not in text and "}" not in text, (finding, language)
 
 
 def test_both_languages_have_the_same_keys():
-    assert pl._TEXT["en"].keys() == pl._TEXT["pt"].keys()
+    assert pl._TEXT["en"].keys() == pl._TEXT["pt"].keys() == pl._TEXT["es"].keys()
 
 
 def test_the_message_names_what_was_found():
@@ -337,8 +337,9 @@ def test_the_message_names_what_was_found():
 
 def test_a_language_without_a_translation_gets_english():
     for finding in ALL:
-        assert finding.message("es") == finding.message("en")
+        assert finding.message("de") == finding.message("en")
         assert finding.message("pt") != finding.message("en")
+        assert finding.message("es") != finding.message("en")
 
 
 def test_the_messages_advise_and_never_forbid():
