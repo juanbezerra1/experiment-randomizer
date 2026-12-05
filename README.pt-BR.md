@@ -139,8 +139,8 @@ consegue forjar tudo.
 
 * **Reproduzível em qualquer Python.** Os fluxos usam só `random.Random.random()`, cuja saída a
   biblioteca padrão garante; `shuffle` e `randrange` não têm garantia de manter o algoritmo. Testes
-  com respostas conhecidas fixam as sequências, e o CI as roda no Python 3.10-3.13 (Linux) e nos
-  Python mais antigo e mais novo no Windows e no macOS.
+  com respostas conhecidas fixam as sequências, e o CI as roda no Python 3.10-3.14 (Linux), nos
+  Python 3.10, 3.13 e 3.14 (Windows) e nos Python 3.10 e 3.13 (macOS).
 * **As ordens latina e de Williams** equilibram a posição exatamente dentro de uma sessão só quando
   o número de rodadas é múltiplo do número de linhas (`n` condições, ou `2n` num Williams com `n`
   ímpar); caso contrário equilibram em expectativa entre as sessões. Com quatro condições os
@@ -178,8 +178,9 @@ EXPRAND_GUI_TESTS=1 xvfb-run -a pytest tests/test_gui.py   # a janela, numa tela
 ruff check . && ruff format --check . && mypy src
 ```
 
-O CI roda os testes no Python 3.10-3.13 (Linux) e nos Python 3.10 e 3.13 (Windows, macOS), a
-janela sob `xvfb`, o lint e os tipos, e instala o wheel construído num ambiente limpo.
+O CI roda os testes no Python 3.10-3.14 (Linux), nos Python 3.10, 3.13 e 3.14 (Windows) e nos Python 3.10
+e 3.13 (macOS), a janela sob `xvfb`, o lint e os tipos, e instala o wheel construído num ambiente
+limpo.
 
 ## Relacionados
 

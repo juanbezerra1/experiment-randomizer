@@ -134,8 +134,8 @@ key, so a determined person with write access and no external record can forge e
 
 * **Reproducible on any Python.** The streams are built on `random.Random.random()` only, whose
   output the standard library guarantees; `shuffle` and `randrange` are not guaranteed to keep
-  their algorithms. Known-answer tests pin the sequences, and CI runs them on Python 3.10-3.13 on
-  Linux and on the oldest and newest Python on Windows and macOS.
+  their algorithms. Known-answer tests pin the sequences, and CI runs them on Python 3.10-3.14 on
+  Linux, on 3.10, 3.13 and 3.14 on Windows, and on 3.10 and 3.13 on macOS.
 * **Latin and Williams orders** balance position exactly within a session only when the number of
   rounds is a multiple of the number of rows (`n` conditions, or `2n` for a Williams design with an
   odd `n`); otherwise they balance in expectation across sessions. With four conditions the cyclic
@@ -170,8 +170,9 @@ EXPRAND_GUI_TESTS=1 xvfb-run -a pytest tests/test_gui.py   # the window, on a vi
 ruff check . && ruff format --check . && mypy src
 ```
 
-CI runs the tests on Python 3.10-3.13 (Linux) and on Python 3.10 and 3.13 (Windows, macOS), the
-window under `xvfb`, lint and types, and installs the built wheel in a clean environment.
+CI runs the tests on Python 3.10-3.14 (Linux), on Python 3.10, 3.13 and 3.14 (Windows) and on Python 3.10
+and 3.13 (macOS), the window under `xvfb`, lint and types, and installs the built wheel in a clean
+environment.
 
 ## Related
 
